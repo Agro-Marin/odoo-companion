@@ -18,10 +18,10 @@ token and talks to whatever Odoo those point at.
 > rules are switched **off**, not set to "none": the code uses trailing commas
 > throughout and ktlint neither adds nor removes them.
 >
-> **Read `README.md` first** — it is the deep reference: endpoints and payload
-> shapes, the outbox architecture, MDM provisioning keys and their safety
-> semantics, HTTP-vs-HTTPS policy, and how to diagnose a phone that stopped
-> reporting. This file only carries what you need to not break things.
+> The deep reference is the code: `app/src/main/res/xml/app_restrictions.xml`
+> for the MDM provisioning keys, and the server's
+> `../odoo/addons/device_phone_call/contract/wire.json` for the endpoints and
+> payload fields. This file only carries what you need to not break things.
 
 ## Layout
 
@@ -192,7 +192,7 @@ machine at `http://10.0.2.2:<port>`.
   out like `kept_on_disk`: no operator action brings the file back.
 - **The configured interval is the interval.** `app_restrictions.xml` calls
   `location_interval_seconds` "seconds between position reports" and the README
-  repeats it, but `requestUpdates` set `setMinUpdateIntervalMillis` to *half* the
+  repeated it, but `requestUpdates` set `setMinUpdateIntervalMillis` to *half* the
   interval, so the fused provider was free to report twice as often — doubling the
   fixes, the uploads, the `api.event.log` rows and the radio wakes an administrator
   thought they had configured, whenever anything else on the handset asked for a
