@@ -92,8 +92,6 @@ class Grants(private val activity: AppCompatActivity, private val onChanged: () 
         )
     }
 
-    // Straight to this app's own switch where Android has that screen (11+),
-    // otherwise to the list of every app with notification access.
     fun requestNotificationAccess() {
         val list = Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
         val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
